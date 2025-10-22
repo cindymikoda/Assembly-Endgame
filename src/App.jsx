@@ -10,6 +10,8 @@ function App() {
   const [currentWord, setCurrentWord] = useState(() => getRandomWord());
   const [guessedLetters, setGuessedLetters] = useState([]);
   const { width, height } = useWindowSize();
+  const [activeKey, setActiveKey] = useState(null);
+
   // Derived values
   const numGuessesLeft = languages.length - 1;
   const wrongGuessCount = guessedLetters.filter(
@@ -37,15 +39,16 @@ function App() {
     const letter = e.key.toLowerCase();
 
     if (!/^[a-z]$/.test(letter)) return;
-
     if (guessedLetters.includes(letter) || isGameOver) return;
 
+    setActiveKey(letter);
     addGuessedLetter(letter);
+    setTimeout(() => setActiveKey(null), 150);
   }
 
   window.addEventListener("keydown", handleKeyDown);
-
   return () => window.removeEventListener("keydown", handleKeyDown);
+  
 }, [guessedLetters, isGameOver]);
 
   function startNewGame() {
