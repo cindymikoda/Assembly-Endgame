@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { clsx } from "clsx";
 import { languages } from "./languages";
 import { getFarewellText, getRandomWord } from "./utils";
@@ -31,6 +31,22 @@ function App() {
       prevLetters.includes(letter) ? prevLetters : [...prevLetters, letter]
     );
   }
+
+  useEffect(() => {
+  function handleKeyDown(e) {
+    const letter = e.key.toLowerCase();
+
+    if (!/^[a-z]$/.test(letter)) return;
+
+    if (guessedLetters.includes(letter) || isGameOver) return;
+
+    addGuessedLetter(letter);
+  }
+
+  window.addEventListener("keydown", handleKeyDown);
+
+  return () => window.removeEventListener("keydown", handleKeyDown);
+}, [guessedLetters, isGameOver]);
 
   function startNewGame() {
     setCurrentWord(getRandomWord());
@@ -130,6 +146,7 @@ function App() {
           Guess the word within 8 attempts to keep the programming world safe
           from Assembly!
         </p>
+        <p>The words are not necessarily related to programming.</p>
       </header>
 
       <section aria-live="polite" role="status" className={gameStatusClass}>
