@@ -48,7 +48,7 @@ function App() {
 
   window.addEventListener("keydown", handleKeyDown);
   return () => window.removeEventListener("keydown", handleKeyDown);
-  
+
 }, [guessedLetters, isGameOver]);
 
   function startNewGame() {
@@ -89,6 +89,7 @@ function App() {
     const className = clsx({
       correct: isCorrect,
       wrong: isWrong,
+      pressed: activeKey === letter,
     });
 
     return (

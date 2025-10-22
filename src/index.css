@@ -157,6 +157,10 @@ section.keyboard>button:hover:not(:disabled) {
   transform: scale(1.05);
 }
 
+section.keyboard > button.pressed {
+  transform: scale(1.05);
+}
+
 section.keyboard>button.correct {
   background-color: #10A95B;
 }
